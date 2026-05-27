@@ -1,0 +1,1618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VIJAYAASTRA Home</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script>
+    emailjs.init({
+      publicKey: "SUopJA56aOaWAK1Ds"
+    });
+  </script>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      width: 100%;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: #f8fbff;
+      color: #10213f;
+    }
+
+    .page {
+      width: 100%;
+      min-height: 100vh;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #eaf6ff 0%, #ffffff 45%, #fff8d9 100%);
+    }
+
+    .blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.45;
+      pointer-events: none;
+      z-index: 0;
+      animation: blobMove 9s ease-in-out infinite alternate;
+    }
+
+    .blob.one {
+      width: 330px;
+      height: 330px;
+      background: #9edcff;
+      top: -90px;
+      left: -80px;
+    }
+
+    .blob.two {
+      width: 300px;
+      height: 300px;
+      background: #ffe8a3;
+      right: -80px;
+      bottom: 40px;
+      animation-delay: 1.2s;
+    }
+
+    .blob.three {
+      width: 250px;
+      height: 250px;
+      background: #ffd1dc;
+      left: 56%;
+      top: 18%;
+      animation-delay: 2s;
+    }
+
+    .blob.four {
+      width: 260px;
+      height: 260px;
+      background: #d9d2ff;
+      left: 12%;
+      bottom: 8%;
+      animation-delay: 2.8s;
+    }
+
+    @keyframes blobMove {
+      from {
+        transform: translate(0, 0) scale(1);
+      }
+
+      to {
+        transform: translate(35px, 25px) scale(1.12);
+      }
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 28px 60px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 50;
+    }
+
+    .logo {
+      position: absolute;
+      left: 60px;
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .logo img {
+      width: 150px;
+      height: auto;
+      display: block;
+      object-fit: contain;
+      filter: drop-shadow(0 10px 22px rgba(60, 85, 130, 0.14));
+    }
+
+    nav {
+      display: flex;
+      gap: 32px;
+      padding: 12px 28px;
+      border-radius: 50px;
+      background: rgba(255, 255, 255, 0.68);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      box-shadow: 0 18px 45px rgba(80, 120, 180, 0.13);
+    }
+
+    nav a {
+      color: #28405f;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 850;
+      opacity: 0.9;
+      transition: 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #10213f;
+      transform: translateY(-2px);
+    }
+
+    .hero {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1.04fr 0.96fr;
+      gap: 50px;
+      align-items: center;
+      padding: 130px 70px 70px;
+    }
+
+    .big-bg-text {
+      position: absolute;
+      left: 50%;
+      top: 53%;
+      transform: translate(-50%, -50%);
+      font-size: clamp(80px, 16vw, 240px);
+      font-weight: 1000;
+      letter-spacing: -12px;
+      color: rgba(16, 33, 63, 0.035);
+      z-index: 1;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .hero-left {
+      position: relative;
+      z-index: 3;
+      animation: fadeUp 0.9s ease both;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 16px;
+      border-radius: 40px;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 14px 35px rgba(60, 85, 130, 0.1);
+      color: #34516f;
+      font-size: 13px;
+      font-weight: 900;
+      margin-bottom: 22px;
+    }
+
+    .pulse {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #ef4444;
+      box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.45);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.45);
+      }
+
+      70% {
+        box-shadow: 0 0 0 12px rgba(239, 68, 68, 0);
+      }
+
+      100% {
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+      }
+    }
+
+    .hero h1 {
+      font-size: clamp(46px, 6.2vw, 90px);
+      line-height: 0.95;
+      letter-spacing: -4px;
+      color: #10213f;
+      max-width: 780px;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 span {
+      color: #3b82f6;
+    }
+
+    .hero p {
+      max-width: 650px;
+      font-size: 18px;
+      line-height: 1.7;
+      color: #405875;
+      margin-bottom: 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+
+    .btn {
+      border: none;
+      outline: none;
+      text-decoration: none;
+      padding: 15px 24px;
+      border-radius: 45px;
+      font-size: 15px;
+      font-weight: 950;
+      cursor: pointer;
+      transition: 0.32s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+    }
+
+    .btn.primary {
+      background: #10213f;
+      color: white;
+      box-shadow: 0 20px 45px rgba(16, 33, 63, 0.22);
+    }
+
+    .btn.secondary {
+      background: rgba(255, 255, 255, 0.72);
+      color: #10213f;
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 16px 38px rgba(60, 85, 130, 0.11);
+    }
+
+    .btn:hover {
+      transform: translateY(-4px) scale(1.02);
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(150px, 1fr));
+      gap: 14px;
+      max-width: 520px;
+    }
+
+    .stat-pill {
+      padding: 16px;
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.82);
+      box-shadow: 0 16px 38px rgba(60, 85, 130, 0.1);
+      transition: 0.3s ease;
+    }
+
+    .stat-pill:hover {
+      transform: translateY(-7px) scale(1.04);
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 28px 65px rgba(60, 90, 140, 0.18);
+    }
+
+    .stat-pill strong {
+      display: block;
+      font-size: 22px;
+      color: #10213f;
+      margin-bottom: 4px;
+    }
+
+    .stat-pill span {
+      font-size: 12px;
+      color: #506884;
+      font-weight: 850;
+    }
+
+    .hero-right {
+      position: relative;
+      z-index: 3;
+      display: grid;
+      place-items: center;
+      min-height: 580px;
+      animation: fadeScale 1s ease both;
+    }
+
+    .session-card {
+      width: min(100%, 560px);
+      border-radius: 42px;
+      padding: 34px;
+      background: rgba(255, 255, 255, 0.64);
+      backdrop-filter: blur(26px);
+      border: 1px solid rgba(255, 255, 255, 0.86);
+      box-shadow:
+        0 38px 90px rgba(64, 91, 140, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      overflow: hidden;
+      position: relative;
+      animation: cardFloat 4.8s ease-in-out infinite;
+    }
+
+    .session-card::before {
+      content: "";
+      position: absolute;
+      width: 270px;
+      height: 270px;
+      border-radius: 50%;
+      right: -90px;
+      top: -95px;
+      background: #8fd3ff;
+      opacity: 0.32;
+      filter: blur(10px);
+    }
+
+    .session-card::after {
+      content: "";
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      border-radius: 40px;
+      left: -70px;
+      bottom: -70px;
+      background: #ffd27a;
+      opacity: 0.18;
+      transform: rotate(20deg);
+    }
+
+    @keyframes cardFloat {
+      0%, 100% {
+        transform: translateY(0) rotate(-1deg);
+      }
+
+      50% {
+        transform: translateY(-15px) rotate(1deg);
+      }
+    }
+
+    .session-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .live-tag {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      padding: 10px 15px;
+      border-radius: 40px;
+      background: rgba(255, 255, 255, 0.78);
+      box-shadow: 0 14px 30px rgba(60, 85, 130, 0.12);
+      color: #ef4444;
+      font-size: 13px;
+      font-weight: 1000;
+      margin-bottom: 18px;
+    }
+
+    .session-card h2 {
+      font-size: clamp(28px, 3vw, 42px);
+      line-height: 1;
+      letter-spacing: -1.5px;
+      color: #10213f;
+      margin-bottom: 12px;
+    }
+
+    .session-card p {
+      font-size: 15px;
+      line-height: 1.65;
+      color: #506884;
+      margin-bottom: 22px;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .time-box {
+      padding: 15px 10px;
+      text-align: center;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.72);
+      box-shadow: 0 14px 32px rgba(60, 85, 130, 0.1);
+      transition: 0.35s ease;
+    }
+
+    .time-box:hover {
+      transform: translateY(-5px) scale(1.05);
+      background: rgba(255, 255, 255, 0.92);
+    }
+
+    .time-box strong {
+      display: block;
+      font-size: 28px;
+      color: #10213f;
+      margin-bottom: 3px;
+    }
+
+    .time-box span {
+      font-size: 12px;
+      color: #60738f;
+      font-weight: 900;
+    }
+
+    .seat-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 13px;
+      color: #405875;
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    .seat-line b {
+      color: #ef4444;
+    }
+
+    .seat-bar {
+      width: 100%;
+      height: 12px;
+      border-radius: 30px;
+      background: rgba(16, 33, 63, 0.08);
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+
+    .seat-fill {
+      width: 74%;
+      height: 100%;
+      background: linear-gradient(90deg, #3b82f6, #9edcff);
+      border-radius: inherit;
+      transition: 0.7s ease;
+    }
+
+    form {
+      display: grid;
+      gap: 12px;
+    }
+
+    input,
+    select {
+      width: 100%;
+      border: 1px solid rgba(255, 255, 255, 0.86);
+      outline: none;
+      padding: 14px 16px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(14px);
+      color: #10213f;
+      font-weight: 800;
+      box-shadow: 0 10px 26px rgba(60, 85, 130, 0.08);
+      transition: 0.3s ease;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.13);
+      transform: translateY(-2px);
+    }
+
+    input::placeholder {
+      color: #7589a3;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .form-btn {
+      margin-top: 6px;
+      border: none;
+      padding: 15px 18px;
+      border-radius: 26px;
+      background: #10213f;
+      color: white;
+      font-size: 15px;
+      font-weight: 1000;
+      cursor: pointer;
+      box-shadow: 0 20px 45px rgba(16, 33, 63, 0.22);
+      transition: 0.3s ease;
+    }
+
+    .form-btn:hover {
+      transform: translateY(-4px) scale(1.01);
+    }
+
+    .form-btn.booked {
+      background: #16a34a;
+    }
+
+    .safe-note {
+      text-align: center;
+      color: #60738f;
+      font-size: 12px;
+      font-weight: 850;
+      margin-top: 10px;
+    }
+
+    .success-box {
+      display: none;
+      margin-top: 12px;
+      padding: 13px 15px;
+      border-radius: 22px;
+      background: rgba(22, 163, 74, 0.12);
+      color: #166534;
+      font-size: 13px;
+      font-weight: 900;
+      text-align: center;
+    }
+
+    .success-box.show {
+      display: block;
+      animation: successPop 0.45s ease both;
+    }
+
+    @keyframes successPop {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.96);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .section {
+      position: relative;
+      z-index: 3;
+      padding: 90px 70px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 46px;
+    }
+
+    .section-title span {
+      display: inline-block;
+      padding: 9px 16px;
+      border-radius: 40px;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(16px);
+      color: #34516f;
+      font-size: 13px;
+      font-weight: 900;
+      margin-bottom: 16px;
+      box-shadow: 0 14px 30px rgba(60, 85, 130, 0.1);
+    }
+
+    .section-title h2 {
+      font-size: clamp(34px, 4vw, 56px);
+      letter-spacing: -2px;
+      color: #10213f;
+      margin-bottom: 14px;
+    }
+
+    .section-title p {
+      max-width: 720px;
+      margin: auto;
+      font-size: 16px;
+      line-height: 1.7;
+      color: #506884;
+    }
+
+    .reality-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .glass-card {
+      min-height: 220px;
+      padding: 26px;
+      border-radius: 34px;
+      background: rgba(255, 255, 255, 0.62);
+      backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.82);
+      box-shadow: 0 25px 60px rgba(60, 90, 140, 0.12);
+      transition:
+        transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+        box-shadow 0.35s ease,
+        background 0.35s ease;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .glass-card::before {
+      content: "";
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      right: -60px;
+      top: -60px;
+      background: var(--c);
+      opacity: 0.25;
+      filter: blur(8px);
+      transition: 0.4s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-12px) scale(1.035) rotate(-0.4deg);
+      box-shadow: 0 42px 90px rgba(60, 90, 140, 0.22);
+      background: rgba(255, 255, 255, 0.86);
+    }
+
+    .glass-card:hover::before {
+      opacity: 0.42;
+      transform: scale(1.25);
+    }
+
+    .card-icon {
+      position: relative;
+      z-index: 2;
+      width: 58px;
+      height: 58px;
+      border-radius: 20px;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.78);
+      font-size: 28px;
+      margin-bottom: 18px;
+      box-shadow: 0 14px 32px rgba(60, 85, 130, 0.1);
+      transition: 0.35s ease;
+    }
+
+    .glass-card:hover .card-icon {
+      transform: scale(1.12) rotate(-5deg);
+    }
+
+    .glass-card h3 {
+      position: relative;
+      z-index: 2;
+      font-size: 22px;
+      letter-spacing: -0.7px;
+      margin-bottom: 10px;
+      color: #10213f;
+    }
+
+    .glass-card p {
+      position: relative;
+      z-index: 2;
+      font-size: 14px;
+      line-height: 1.65;
+      color: #506884;
+    }
+
+    .origin-card {
+      max-width: 1120px;
+      margin: auto;
+      padding: 44px;
+      border-radius: 42px;
+      background: rgba(255, 255, 255, 0.64);
+      backdrop-filter: blur(26px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 38px 90px rgba(64, 91, 140, 0.16);
+      display: grid;
+      grid-template-columns: 1fr 260px;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .quote {
+      font-size: clamp(24px, 3vw, 38px);
+      line-height: 1.15;
+      letter-spacing: -1px;
+      color: #10213f;
+      margin-bottom: 22px;
+      font-weight: 1000;
+    }
+
+    .origin-card p {
+      font-size: 16px;
+      line-height: 1.75;
+      color: #506884;
+      margin-bottom: 16px;
+    }
+
+    .founder-box {
+      padding: 28px;
+      border-radius: 34px;
+      background: rgba(255, 255, 255, 0.72);
+      box-shadow: 0 20px 50px rgba(60, 85, 130, 0.12);
+      text-align: center;
+      transition: 0.35s ease;
+    }
+
+    .founder-box:hover {
+      transform: translateY(-8px) scale(1.03);
+      box-shadow: 0 35px 75px rgba(60, 90, 140, 0.18);
+    }
+
+    .founder-logo {
+      width: 88px;
+      height: 88px;
+      border-radius: 28px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 18px;
+      background: #10213f;
+      color: white;
+      font-size: 44px;
+      font-weight: 1000;
+      box-shadow: 0 20px 40px rgba(16, 33, 63, 0.22);
+    }
+
+    .testimonials {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .stars {
+      color: #f59e0b;
+      margin-bottom: 16px;
+      letter-spacing: 2px;
+    }
+
+    .student {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      background: #10213f;
+      color: white;
+      font-weight: 1000;
+    }
+
+    .student strong {
+      display: block;
+      color: #10213f;
+    }
+
+    .student span {
+      font-size: 12px;
+      color: #60738f;
+      font-weight: 800;
+    }
+
+    .different-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .number {
+      font-size: 15px;
+      font-weight: 1000;
+      color: #3b82f6;
+      margin-bottom: 12px;
+    }
+
+    .cta-section {
+      position: relative;
+      z-index: 4;
+      padding: 80px 70px 110px;
+    }
+
+    .cta-card {
+      max-width: 1120px;
+      margin: auto;
+      padding: 52px;
+      border-radius: 42px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.64);
+      backdrop-filter: blur(26px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 38px 90px rgba(64, 91, 140, 0.16);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-card::before {
+      content: "";
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      left: -90px;
+      top: -90px;
+      background: #8fd3ff;
+      opacity: 0.24;
+      filter: blur(8px);
+    }
+
+    .cta-card::after {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      right: -80px;
+      bottom: -90px;
+      background: #ffabd0;
+      opacity: 0.22;
+      filter: blur(8px);
+    }
+
+    .cta-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 760px;
+      margin: auto;
+    }
+
+    .cta-card h2 {
+      font-size: clamp(34px, 4vw, 58px);
+      letter-spacing: -2px;
+      margin-bottom: 16px;
+      color: #10213f;
+    }
+
+    .cta-card p {
+      color: #506884;
+      font-size: 16px;
+      line-height: 1.7;
+      margin-bottom: 28px;
+    }
+
+    footer {
+      position: relative;
+      z-index: 3;
+      padding: 40px 70px;
+      text-align: center;
+      color: #60738f;
+      font-weight: 800;
+    }
+
+    footer strong {
+      color: #10213f;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeScale {
+      from {
+        opacity: 0;
+        transform: scale(0.94);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @media (max-width: 1150px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-right {
+        min-height: auto;
+      }
+
+      .reality-grid,
+      .testimonials {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .different-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 900px) {
+      header {
+        padding: 22px;
+        justify-content: center;
+      }
+
+      .logo {
+        left: 22px;
+      }
+
+      .logo img {
+        width: 118px;
+      }
+
+      nav {
+        gap: 10px;
+        padding: 9px 14px;
+        margin-left: 70px;
+      }
+
+      nav a {
+        font-size: 11px;
+      }
+
+      .hero {
+        padding: 125px 22px 60px;
+        gap: 30px;
+      }
+
+      .hero h1 {
+        letter-spacing: -2px;
+      }
+
+      .hero p {
+        font-size: 15px;
+      }
+
+      .stats-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .session-card {
+        padding: 24px;
+        border-radius: 34px;
+      }
+
+      .section {
+        padding: 70px 22px;
+      }
+
+      .reality-grid,
+      .testimonials,
+      .different-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .origin-card {
+        grid-template-columns: 1fr;
+        padding: 28px;
+      }
+
+      .cta-section {
+        padding: 60px 22px 80px;
+      }
+
+      .cta-card {
+        padding: 34px 22px;
+        border-radius: 34px;
+      }
+
+      footer {
+        padding: 32px 22px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      header {
+        align-items: flex-start;
+      }
+
+      .logo {
+        position: relative;
+        left: auto;
+        margin-right: auto;
+      }
+
+      .logo img {
+        width: 112px;
+      }
+
+      nav {
+        position: absolute;
+        top: 64px;
+        left: 22px;
+        right: 22px;
+        margin-left: 0;
+        justify-content: center;
+        gap: 12px;
+      }
+
+      .hero {
+        padding-top: 160px;
+      }
+
+      .hero-actions {
+        width: 100%;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .countdown {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .big-bg-text {
+        font-size: 82px;
+        letter-spacing: -6px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+    <div class="blob one"></div>
+    <div class="blob two"></div>
+    <div class="blob three"></div>
+    <div class="blob four"></div>
+
+    <header>
+      <a href="index.html" class="logo" aria-label="Go to home page">
+        <img src="logo.png" alt="VIJAYAASTRA Logo" />
+      </a>
+
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="explore.html">Explore</a>
+        <a href="subscription.html">Subscription</a>
+        <a href="faq.html">FAQs</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="big-bg-text">VIJAYAASTRA</div>
+
+      <div class="hero-left">
+        <div class="eyebrow">
+          <span class="pulse"></span>
+          SESSION LIVE SUNDAY
+        </div>
+
+        <h1>
+          Stop surviving your B.Tech. Start engineering your <span>future.</span>
+        </h1>
+
+        <p>
+          You're working hard. Staying up late. And still — scattered notes, broken streaks,
+          zero career clarity, and too many apps that solve nothing. VIJAYAASTRA is the one
+          student system that brings clarity, consistency, and direction back into your B.Tech life.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#booking" class="btn primary">⚡ BOOK MY SUNDAY SEAT</a>
+          <a href="explore.html" class="btn secondary">Explore More →</a>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-pill">
+            <strong>AI</strong>
+            <span>Context-aware student guidance</span>
+          </div>
+
+          <div class="stat-pill">
+            <strong>Free</strong>
+            <span>Join the Sunday session</span>
+          </div>
+
+          <div class="stat-pill">
+            <strong>Focus</strong>
+            <span>Less chaos, more execution</span>
+          </div>
+
+          <div class="stat-pill">
+            <strong>B.Tech</strong>
+            <span>Built for engineering students</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-right" id="booking">
+        <div class="session-card">
+          <div class="session-content">
+            <div class="live-tag">🔴 LIVE ZOOM — THIS SUNDAY</div>
+
+            <h2>Reserve Your Founding Seat</h2>
+
+            <p>
+              Miss this session, miss your first shot at VIJAYAASTRA.
+              Limited spots. No reruns.
+            </p>
+
+            <div class="countdown">
+              <div class="time-box">
+                <strong id="days">00</strong>
+                <span>Days</span>
+              </div>
+
+              <div class="time-box">
+                <strong id="hours">00</strong>
+                <span>Hrs</span>
+              </div>
+
+              <div class="time-box">
+                <strong id="minutes">00</strong>
+                <span>Min</span>
+              </div>
+
+              <div class="time-box">
+                <strong id="seconds">00</strong>
+                <span>Sec</span>
+              </div>
+            </div>
+
+            <div class="seat-line">
+              <span>🔴 <b id="seatsLeftText">26 seats left</b> out of 100</span>
+              <span id="claimedText">74 claimed</span>
+            </div>
+
+            <div class="seat-bar">
+              <div class="seat-fill" id="seatFill"></div>
+            </div>
+
+            <form id="bookingForm">
+              <input id="fullName" type="text" placeholder="Full name" />
+              <input id="email" type="email" placeholder="Email address" />
+              <input id="whatsapp" type="tel" placeholder="WhatsApp number" />
+
+              <div class="form-grid">
+                <select id="year">
+                  <option value="">Select year</option>
+                  <option>1st Year</option>
+                  <option>2nd Year</option>
+                  <option>3rd Year</option>
+                  <option>4th Year</option>
+                </select>
+
+                <input id="branch" type="text" placeholder="Branch" />
+              </div>
+
+              <input id="college" type="text" placeholder="College name" />
+
+              <button type="submit" class="form-btn" id="claimBtn">⚡ CLAIM MY FOUNDING SPOT</button>
+            </form>
+
+            <div class="success-box" id="successBox">
+              ✅ Seat claimed successfully! Your details are saved in this browser.
+            </div>
+
+            <div class="safe-note">🔒 Free · WhatsApp reminder sent · No spam ever</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="reality">
+      <div class="section-title">
+        <span>The B.Tech Reality</span>
+        <h2>You're not lazy. You're just operating without a system.</h2>
+        <p>
+          Every student feels this. Most just never admit it. Tell me which ones hit home.
+        </p>
+      </div>
+
+      <div class="reality-grid">
+        <div class="glass-card" style="--c:#8fd3ff;">
+          <div class="card-icon">📉</div>
+          <h3>Attendance Blindspot</h3>
+          <p>You lose track of which subjects are safe. By the time you check, you are already short.</p>
+        </div>
+
+        <div class="glass-card" style="--c:#ffd27a;">
+          <div class="card-icon">💻</div>
+          <h3>Broken Coding Streaks</h3>
+          <p>You start strong, then lose track. No tracker, no accountability, no clear comeback path.</p>
+        </div>
+
+        <div class="glass-card" style="--c:#b8a7ff;">
+          <div class="card-icon">🗂️</div>
+          <h3>Too Many Tools</h3>
+          <p>Notion, Excel, YouTube, WhatsApp and random folders. The tools become the chaos.</p>
+        </div>
+
+        <div class="glass-card" style="--c:#ffb088;">
+          <div class="card-icon">😮‍💨</div>
+          <h3>Busy But Not Growing</h3>
+          <p>You work all day, but there is no proof of progress. Just effort without direction.</p>
+        </div>
+
+        <div class="glass-card" style="--c:#ffabd0;">
+          <div class="card-icon">🧠</div>
+          <h3>You Forget Everything</h3>
+          <p>Tasks, deadlines, concepts and links disappear because your brain is doing too much alone.</p>
+        </div>
+
+        <div class="glass-card" style="--c:#8fffd2;">
+          <div class="card-icon">📦</div>
+          <h3>Resources Scattered</h3>
+          <p>PDFs in Drive, links in Watch Later, notes in notebooks. Everything is saved, nothing is organized.</p>
+        </div>
+
+        <div class="glass-card" style="--c:#8fd3ff;">
+          <div class="card-icon">🎯</div>
+          <h3>Zero Career Clarity</h3>
+          <p>Placements are coming, but your skill gaps, projects, resume and LinkedIn are still unclear.</p>
+        </div>
+
+        <div class="glass-card" style="--c:#ffd27a;">
+          <div class="card-icon">🔄</div>
+          <h3>Inconsistency Kills</h3>
+          <p>Great week, dead week, restart again. Without a system, consistency becomes luck.</p>
+        </div>
+
+        <div class="glass-card" style="--c:#ffabd0;">
+          <div class="card-icon">😔</div>
+          <h3>The Gap You Can't Explain</h3>
+          <p>Others build, crack DSA and grow faster. It is not always talent. Sometimes it is a system.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="origin">
+      <div class="section-title">
+        <span>The Origin</span>
+        <h2>Why VIJAYAASTRA was built</h2>
+      </div>
+
+      <div class="origin-card">
+        <div>
+          <div class="quote">
+            “I saw students working hard, but still feeling lost because everything was scattered.”
+          </div>
+
+          <p>
+            VIJAYAASTRA was built for the student who has multiple apps open, notes everywhere,
+            coding plans half-finished, attendance pressure, and no clear idea where their time is going.
+          </p>
+
+          <p>
+            It was not made as another random productivity app. It was made as a connected student
+            operating system where growth, study, action, career and collaboration work together.
+          </p>
+
+          <p>
+            Every feature exists because a real B.Tech student needed a better way to stay consistent,
+            organized and future-ready.
+          </p>
+        </div>
+
+        <div class="founder-box">
+          <div class="founder-logo">S</div>
+          <h3>Jakka Swetha</h3>
+          <p>Founder, VIJAYAASTRA</p>
+          <p>Built this because students deserve a real system.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="students">
+      <div class="section-title">
+        <span>Early Access Students</span>
+        <h2>They tried it first. Here's what they felt.</h2>
+        <p>These reviews are written to feel real, simple and human — like students actually saying it.</p>
+      </div>
+
+      <div class="testimonials">
+        <div class="glass-card" style="--c:#8fd3ff;">
+          <div class="stars">★★★★★</div>
+          <p>
+            I honestly thought it would be just another dashboard, but the way it connects my study,
+            coding and daily tasks made me feel more clear about what I should do next.
+          </p>
+
+          <div class="student">
+            <div class="avatar">RK</div>
+            <div>
+              <strong>Rahul K.</strong>
+              <span>1st Year · CSE · Hyderabad</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card" style="--c:#ffd27a;">
+          <div class="stars">★★★★★</div>
+          <p>
+            Before this, I used to feel busy but not productive. VIJAYAASTRA made my progress visible.
+            Seeing my tasks, attendance and growth in one place actually motivated me.
+          </p>
+
+          <div class="student">
+            <div class="avatar">AD</div>
+            <div>
+              <strong>Ananya D.</strong>
+              <span>1st Year · IT · Chennai</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card" style="--c:#ffabd0;">
+          <div class="stars">★★★★★</div>
+          <p>
+            The best part is that it feels made for students like us, not for office people.
+            Resume, study, DSA, projects and planning all being connected feels powerful.
+          </p>
+
+          <div class="student">
+            <div class="avatar">SP</div>
+            <div>
+              <strong>Sai P.</strong>
+              <span>2nd Year · CSE · Warangal</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="different">
+      <div class="section-title">
+        <span>Why This Is Different</span>
+        <h2>This is not another app. It's the system students were missing.</h2>
+      </div>
+
+      <div class="different-grid">
+        <div class="glass-card" style="--c:#8fd3ff;">
+          <div class="number">01</div>
+          <div class="card-icon">🎯</div>
+          <h3>Built for B.Tech</h3>
+          <p>It understands attendance, DSA, semesters, projects, placements and the real student pressure.</p>
+        </div>
+
+        <div class="glass-card" style="--c:#b8a7ff;">
+          <div class="number">02</div>
+          <div class="card-icon">🧠</div>
+          <h3>AI With Context</h3>
+          <p>The AI is not just for chatting. It works with your patterns, history, weak areas and goals.</p>
+        </div>
+
+        <div class="glass-card" style="--c:#ffd27a;">
+          <div class="number">03</div>
+          <div class="card-icon">⚡</div>
+          <h3>Less Switching</h3>
+          <p>Your study, tasks, growth, resources and career plan live inside one clean connected space.</p>
+        </div>
+
+        <div class="glass-card" style="--c:#ffabd0;">
+          <div class="number">04</div>
+          <div class="card-icon">🏆</div>
+          <h3>Execution First</h3>
+          <p>Motivation fades. A system keeps you moving even when you are tired, confused or distracted.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <div class="cta-card">
+        <div class="cta-inner">
+          <h2>This Sunday. Your call. One session. Everything changes.</h2>
+
+          <p>
+            Seats are going fast. Don't miss the session that can show you how VIJAYAASTRA
+            can organize your entire B.Tech journey.
+          </p>
+
+          <div class="hero-actions" style="justify-content:center;">
+            <a href="#booking" class="btn primary">📅 BOOK MY SEAT</a>
+            <a href="explore.html" class="btn secondary">Explore More →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <strong>VIJAYAASTRA</strong><br />
+      The P  <script>
+    const EMAILJS_SERVICE_ID = "service_84vlvkq";
+    const EMAILJS_TEMPLATE_ID = "template_1usoazv";
+
+    const TOTAL_SEATS = 100;
+    const START_CLAIMED = 74;
+
+    const daysEl = document.getElementById("days");
+    const hoursEl = document.getElementById("hours");
+    const minutesEl = document.getElementById("minutes");
+    const secondsEl = document.getElementById("seconds");
+
+    const seatsLeftText = document.getElementById("seatsLeftText");
+    const claimedText = document.getElementById("claimedText");
+    const seatFill = document.getElementById("seatFill");
+
+    const bookingForm = document.getElementById("bookingForm");
+    const claimBtn = document.getElementById("claimBtn");
+    const successBox = document.getElementById("successBox");
+
+    const savedClaimed = localStorage.getItem("vijayaastra_claimed");
+    let claimedSeats = savedClaimed ? Number(savedClaimed) : START_CLAIMED;
+
+    function getNextSundayTarget() {
+      const now = new Date();
+      const target = new Date(now);
+
+      target.setHours(19, 0, 0, 0);
+
+      const day = now.getDay();
+      const daysUntilSunday = (7 - day) % 7;
+
+      target.setDate(now.getDate() + daysUntilSunday);
+
+      if (target <= now) {
+        target.setDate(target.getDate() + 7);
+      }
+
+      return target;
+    }
+
+    let targetDate = getNextSundayTarget();
+
+    function updateTimer() {
+      const now = new Date();
+      const diff = targetDate - now;
+
+      if (diff <= 0) {
+        targetDate = getNextSundayTarget();
+        return;
+      }
+
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+
+      daysEl.textContent = String(d).padStart(2, "0");
+      hoursEl.textContent = String(h).padStart(2, "0");
+      minutesEl.textContent = String(m).padStart(2, "0");
+      secondsEl.textContent = String(s).padStart(2, "0");
+    }
+
+    function updateSeats() {
+      const seatsLeft = Math.max(TOTAL_SEATS - claimedSeats, 0);
+      const percent = Math.min((claimedSeats / TOTAL_SEATS) * 100, 100);
+
+      seatsLeftText.textContent = seatsLeft + " seats left";
+      claimedText.textContent = claimedSeats + " claimed";
+      seatFill.style.width = percent + "%";
+
+      if (seatsLeft <= 0) {
+        claimBtn.disabled = true;
+        claimBtn.textContent = "Seats Full";
+        claimBtn.classList.add("booked");
+      }
+    }
+
+    function showError(input) {
+      input.style.borderColor = "#ef4444";
+      input.style.boxShadow = "0 0 0 4px rgba(239, 68, 68, 0.12)";
+      setTimeout(() => {
+        input.style.borderColor = "rgba(255, 255, 255, 0.86)";
+        input.style.boxShadow = "0 10px 26px rgba(60, 85, 130, 0.08)";
+      }, 1400);
+    }
+
+    function showMessage(message, type) {
+      successBox.classList.add("show");
+      successBox.textContent = message;
+
+      if (type === "error") {
+        successBox.style.background = "rgba(239, 68, 68, 0.12)";
+        successBox.style.color = "#991b1b";
+      } else if (type === "loading") {
+        successBox.style.background = "rgba(59, 130, 246, 0.12)";
+        successBox.style.color = "#1d4ed8";
+      } else {
+        successBox.style.background = "rgba(22, 163, 74, 0.12)";
+        successBox.style.color = "#166534";
+      }
+    }
+
+    bookingForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const fullNameInput = document.getElementById("fullName");
+      const emailInput = document.getElementById("email");
+      const whatsappInput = document.getElementById("whatsapp");
+      const yearInput = document.getElementById("year");
+      const branchInput = document.getElementById("branch");
+      const collegeInput = document.getElementById("college");
+
+      const fields = [
+        fullNameInput,
+        emailInput,
+        whatsappInput,
+        yearInput,
+        branchInput,
+        collegeInput
+      ];
+
+      let valid = true;
+
+      fields.forEach((field) => {
+        if (!field.value.trim()) {
+          valid = false;
+          showError(field);
+        }
+      });
+
+      if (!valid) {
+        showMessage("⚠️ Please fill all details before claiming your seat.", "error");
+        return;
+      }
+
+      if (claimedSeats >= TOTAL_SEATS) {
+        showMessage("⚠️ Sorry, all seats are full.", "error");
+        return;
+      }
+
+      const userData = {
+        full_name: fullNameInput.value.trim(),
+        user_email: emailInput.value.trim(),
+        whatsapp_number: whatsappInput.value.trim(),
+        year: yearInput.value.trim(),
+        branch: branchInput.value.trim(),
+        college_name: collegeInput.value.trim(),
+        claimed_at: new Date().toLocaleString(),
+        page_name: "VIJAYAASTRA Home Booking",
+        message: "New VIJAYAASTRA founding seat booking received."
+      };
+
+      claimBtn.disabled = true;
+      claimBtn.textContent = "Sending...";
+      showMessage("⏳ Sending your details. Please wait...", "loading");
+
+      emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, userData)
+        .then(function () {
+          claimedSeats++;
+          localStorage.setItem("vijayaastra_claimed", claimedSeats);
+          localStorage.setItem("vijayaastra_last_booking", JSON.stringify(userData));
+
+          updateSeats();
+
+          claimBtn.textContent = "✅ SEAT CLAIMED";
+          claimBtn.classList.add("booked");
+
+          showMessage("✅ Seat claimed successfully! Your details were sent.", "success");
+          bookingForm.reset();
+        })
+        .catch(function (error) {
+          console.error("EmailJS error:", error);
+
+          claimBtn.disabled = false;
+          claimBtn.textContent = "⚡ CLAIM MY FOUNDING SPOT";
+
+          showMessage("❌ Details not sent. Check your EmailJS service, template, public key, or internet connection.", "error");
+        });
+    });
+
+    updateTimer();
+    updateSeats();
+    setInterval(updateTimer, 1000);
+  </script>63, 74, 0.12)";
+      successBox.style.color = "#166534";
+
+      bookingForm.reset();
+    });
+
+    updateTimer();
+    updateSeats();
+    setInterval(updateTimer, 1000);
+  </script>
+</body>
+</html>

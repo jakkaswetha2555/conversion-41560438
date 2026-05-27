@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VIJAYAASTRA FAQs</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      width: 100%;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: #f8fbff;
+      color: #10213f;
+    }
+
+    .page {
+      width: 100%;
+      min-height: 100vh;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #eaf6ff 0%, #ffffff 45%, #fff8d9 100%);
+    }
+
+    .blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.45;
+      pointer-events: none;
+      z-index: 0;
+      animation: blobMove 9s ease-in-out infinite alternate;
+    }
+
+    .blob.one {
+      width: 330px;
+      height: 330px;
+      background: #9edcff;
+      top: -90px;
+      left: -80px;
+    }
+
+    .blob.two {
+      width: 300px;
+      height: 300px;
+      background: #ffe8a3;
+      right: -80px;
+      bottom: 40px;
+      animation-delay: 1.2s;
+    }
+
+    .blob.three {
+      width: 250px;
+      height: 250px;
+      background: #ffd1dc;
+      left: 56%;
+      top: 18%;
+      animation-delay: 2s;
+    }
+
+    .blob.four {
+      width: 260px;
+      height: 260px;
+      background: #d9d2ff;
+      left: 12%;
+      bottom: 8%;
+      animation-delay: 2.8s;
+    }
+
+    @keyframes blobMove {
+      from {
+        transform: translate(0, 0) scale(1);
+      }
+
+      to {
+        transform: translate(35px, 25px) scale(1.12);
+      }
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 24px 60px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 50;
+    }
+
+    .logo {
+      position: absolute;
+      left: 60px;
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .logo img {
+      width: 150px;
+      height: auto;
+      display: block;
+      object-fit: contain;
+      filter: drop-shadow(0 10px 22px rgba(60, 85, 130, 0.14));
+    }
+
+    nav {
+      display: flex;
+      gap: 32px;
+      padding: 12px 28px;
+      border-radius: 50px;
+      background: rgba(255, 255, 255, 0.68);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      box-shadow: 0 18px 45px rgba(80, 120, 180, 0.13);
+    }
+
+    nav a {
+      color: #28405f;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 850;
+      opacity: 0.9;
+      transition: 0.3s ease;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: #10213f;
+      transform: translateY(-2px);
+    }
+
+    .hero {
+      min-height: 78vh;
+      position: relative;
+      z-index: 2;
+      padding: 145px 70px 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .big-bg-text {
+      position: absolute;
+      left: 50%;
+      top: 54%;
+      transform: translate(-50%, -50%);
+      font-size: clamp(90px, 17vw, 250px);
+      font-weight: 1000;
+      letter-spacing: -12px;
+      color: rgba(16, 33, 63, 0.035);
+      z-index: 1;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      max-width: 930px;
+      animation: fadeUp 0.9s ease both;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 16px;
+      border-radius: 40px;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 14px 35px rgba(60, 85, 130, 0.1);
+      color: #34516f;
+      font-size: 13px;
+      font-weight: 900;
+      margin-bottom: 22px;
+    }
+
+    .pulse {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #3b82f6;
+      box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.45);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.45);
+      }
+
+      70% {
+        box-shadow: 0 0 0 12px rgba(59, 130, 246, 0);
+      }
+
+      100% {
+        box-shadow: 0 0 0 0 rgba(59, 130, 246, 0);
+      }
+    }
+
+    .hero h1 {
+      font-size: clamp(46px, 6.2vw, 86px);
+      line-height: 0.95;
+      letter-spacing: -4px;
+      color: #10213f;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 span {
+      color: #3b82f6;
+    }
+
+    .hero p {
+      max-width: 760px;
+      margin: 0 auto;
+      font-size: 18px;
+      line-height: 1.7;
+      color: #405875;
+    }
+
+    .faq-section {
+      position: relative;
+      z-index: 3;
+      padding: 20px 70px 110px;
+    }
+
+    .faq-wrap {
+      max-width: 1040px;
+      margin: auto;
+      display: grid;
+      gap: 16px;
+    }
+
+    .faq-item {
+      border-radius: 34px;
+      background: rgba(255, 255, 255, 0.64);
+      backdrop-filter: blur(26px);
+      border: 1px solid rgba(255, 255, 255, 0.86);
+      box-shadow:
+        0 25px 60px rgba(64, 91, 140, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      overflow: hidden;
+      position: relative;
+      transition:
+        transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+        box-shadow 0.35s ease,
+        background 0.35s ease;
+    }
+
+    .faq-item::before {
+      content: "";
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      right: -80px;
+      top: -80px;
+      background: var(--glow);
+      opacity: 0.24;
+      filter: blur(10px);
+      transition: 0.4s ease;
+    }
+
+    .faq-item:hover {
+      transform: translateY(-7px) scale(1.012);
+      box-shadow: 0 38px 86px rgba(64, 91, 140, 0.18);
+      background: rgba(255, 255, 255, 0.82);
+    }
+
+    .faq-item:hover::before {
+      transform: scale(1.25);
+      opacity: 0.38;
+    }
+
+    .faq-question {
+      width: 100%;
+      position: relative;
+      z-index: 2;
+      border: none;
+      outline: none;
+      background: transparent;
+      padding: 22px 24px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 18px;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .question-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .q-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 19px;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.78);
+      box-shadow: 0 14px 32px rgba(60, 85, 130, 0.1);
+      font-size: 24px;
+      flex: 0 0 auto;
+      transition: 0.35s ease;
+    }
+
+    .faq-question h3 {
+      color: #10213f;
+      font-size: 20px;
+      letter-spacing: -0.5px;
+      line-height: 1.3;
+    }
+
+    .drop-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(16, 33, 63, 0.9);
+      color: white;
+      box-shadow: 0 16px 36px rgba(16, 33, 63, 0.2);
+      flex: 0 0 auto;
+      transition: 0.35s ease;
+    }
+
+    .drop-btn svg {
+      width: 21px;
+      height: 21px;
+      stroke-width: 3;
+      transition: 0.35s ease;
+    }
+
+    .faq-item.open .drop-btn {
+      background: #3b82f6;
+      transform: scale(1.06);
+    }
+
+    .faq-item.open .drop-btn svg {
+      transform: rotate(180deg);
+    }
+
+    .faq-item.open .q-icon {
+      transform: scale(1.08) rotate(-4deg);
+    }
+
+    .faq-answer {
+      position: relative;
+      z-index: 2;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .faq-answer-inner {
+      padding: 0 24px 24px 92px;
+      color: #506884;
+      font-size: 15px;
+      line-height: 1.75;
+      animation: answerIn 0.45s ease both;
+    }
+
+    @keyframes answerIn {
+      from {
+        opacity: 0;
+        transform: translateY(-8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .cta-section {
+      position: relative;
+      z-index: 3;
+      padding: 0 70px 100px;
+    }
+
+    .cta-card {
+      max-width: 1040px;
+      margin: auto;
+      padding: 48px;
+      border-radius: 42px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.64);
+      backdrop-filter: blur(26px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 38px 90px rgba(64, 91, 140, 0.16);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-card::before {
+      content: "";
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      left: -90px;
+      top: -90px;
+      background: #8fd3ff;
+      opacity: 0.24;
+      filter: blur(8px);
+    }
+
+    .cta-card::after {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      right: -80px;
+      bottom: -90px;
+      background: #ffabd0;
+      opacity: 0.22;
+      filter: blur(8px);
+    }
+
+    .cta-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 720px;
+      margin: auto;
+    }
+
+    .cta-card h2 {
+      font-size: clamp(32px, 4vw, 54px);
+      letter-spacing: -2px;
+      margin-bottom: 16px;
+      color: #10213f;
+    }
+
+    .cta-card p {
+      color: #506884;
+      font-size: 16px;
+      line-height: 1.7;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      outline: none;
+      text-decoration: none;
+      padding: 15px 24px;
+      border-radius: 45px;
+      font-size: 15px;
+      font-weight: 950;
+      cursor: pointer;
+      transition: 0.32s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+    }
+
+    .btn.primary {
+      background: #10213f;
+      color: white;
+      box-shadow: 0 20px 45px rgba(16, 33, 63, 0.22);
+    }
+
+    .btn.secondary {
+      background: rgba(255, 255, 255, 0.72);
+      color: #10213f;
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 16px 38px rgba(60, 85, 130, 0.11);
+    }
+
+    .btn:hover {
+      transform: translateY(-4px) scale(1.02);
+    }
+
+    footer {
+      position: relative;
+      z-index: 3;
+      padding: 40px 70px;
+      text-align: center;
+      color: #60738f;
+      font-weight: 800;
+    }
+
+    footer strong {
+      color: #10213f;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 900px) {
+      header {
+        padding: 20px 22px;
+        justify-content: center;
+      }
+
+      .logo {
+        left: 22px;
+      }
+
+      .logo img {
+        width: 118px;
+      }
+
+      nav {
+        gap: 10px;
+        padding: 9px 14px;
+        margin-left: 90px;
+      }
+
+      nav a {
+        font-size: 11px;
+      }
+
+      .hero {
+        min-height: 70vh;
+        padding: 140px 22px 40px;
+      }
+
+      .hero h1 {
+        letter-spacing: -2px;
+      }
+
+      .hero p {
+        font-size: 15px;
+      }
+
+      .faq-section {
+        padding: 20px 22px 80px;
+      }
+
+      .faq-question {
+        padding: 18px;
+        gap: 12px;
+      }
+
+      .question-left {
+        gap: 12px;
+      }
+
+      .q-icon {
+        width: 46px;
+        height: 46px;
+        border-radius: 17px;
+        font-size: 21px;
+      }
+
+      .faq-question h3 {
+        font-size: 16px;
+      }
+
+      .drop-btn {
+        width: 42px;
+        height: 42px;
+      }
+
+      .faq-answer-inner {
+        padding: 0 18px 22px 76px;
+        font-size: 14px;
+      }
+
+      .cta-section {
+        padding: 0 22px 80px;
+      }
+
+      .cta-card {
+        padding: 34px 22px;
+        border-radius: 34px;
+      }
+
+      footer {
+        padding: 32px 22px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      header {
+        align-items: flex-start;
+      }
+
+      .logo {
+        position: relative;
+        left: auto;
+        margin-right: auto;
+      }
+
+      .logo img {
+        width: 112px;
+      }
+
+      nav {
+        position: absolute;
+        top: 64px;
+        left: 22px;
+        right: 22px;
+        margin-left: 0;
+        justify-content: center;
+        gap: 12px;
+      }
+
+      .hero {
+        padding-top: 170px;
+      }
+
+      .big-bg-text {
+        font-size: 82px;
+        letter-spacing: -6px;
+      }
+
+      .faq-question {
+        grid-template-columns: 1fr auto;
+      }
+
+      .q-icon {
+        display: none;
+      }
+
+      .faq-answer-inner {
+        padding: 0 18px 22px 18px;
+      }
+
+      .hero-actions {
+        width: 100%;
+      }
+
+      .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+    <div class="blob one"></div>
+    <div class="blob two"></div>
+    <div class="blob three"></div>
+    <div class="blob four"></div>
+
+    <header>
+      <a href="index.html" target="_top" class="logo" aria-label="Go to home page">
+        <img src="logo.png" alt="VIJAYAASTRA Logo" />
+      </a>
+
+      <nav>
+        <a href="index.html" target="_top">Home</a>
+        <a href="explore.html" target="_top">Explore</a>
+        <a href="subscription.html" target="_top">Subscription</a>
+        <a href="faq.html" target="_top" class="active">FAQs</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="big-bg-text">FAQS</div>
+
+      <div class="hero-content">
+        <div class="eyebrow">
+          <span class="pulse"></span>
+          VIJAYAASTRA HELP CENTER
+        </div>
+
+        <h1>
+          Questions? Here are the <span>answers.</span>
+        </h1>
+
+        <p>
+          Clear doubts about VIJAYAASTRA, subscriptions, AI features, student tools, session booking, and how everything works.
+        </p>
+      </div>
+    </section>
+
+    <section class="faq-section">
+      <div class="faq-wrap">
+        <div class="faq-item open" style="--glow:#8fd3ff;">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <div class="question-left">
+              <div class="q-icon">🚀</div>
+              <h3>What is VIJAYAASTRA?</h3>
+            </div>
+
+            <span class="drop-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M6 9l6 6 6-6"></path>
+              </svg>
+            </span>
+          </button>
+
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              VIJAYAASTRA is a productivity operating system for B.Tech students. It brings growth tracking, study tools, coding progress, attendance, AI help, career tools, community, and project planning into one connected platform.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" style="--glow:#ffd27a;">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <div class="question-left">
+              <div class="q-icon">🧠</div>
+              <h3>Is VIJAYAASTRA only for B.Tech students?</h3>
+            </div>
+
+            <span class="drop-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M6 9l6 6 6-6"></path>
+              </svg>
+            </span>
+          </button>
+
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              It is mainly built for B.Tech and engineering students because the features focus on DSA, attendance, projects, resume, interviews, LinkedIn, semester planning, and placement preparation.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" style="--glow:#b8a7ff;">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <div class="question-left">
+              <div class="q-icon">💬</div>
+              <h3>What does the AI Chat do?</h3>
+            </div>
+
+            <span class="drop-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M6 9l6 6 6-6"></path>
+              </svg>
+            </span>
+          </button>
+
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              AI Chat helps you with doubts, study planning, coding direction, resume improvement, project ideas, interview preparation, and daily guidance. In higher plans, the AI access becomes more powerful with more messages and priority support.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" style="--glow:#ffabd0;">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <div class="question-left">
+              <div class="q-icon">📈</div>
+              <h3>What is Growth Matrix?</h3>
+            </div>
+
+            <span class="drop-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M6 9l6 6 6-6"></path>
+              </svg>
+            </span>
+          </button>
+
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Growth Matrix is your personal growth dashboard. It helps you understand your progress, habits, skills, learning direction, mentor guidance, and leaderboard growth in one place.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" style="--glow:#8fffd2;">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <div class="question-left">
+              <div class="q-icon">💳</div>
+              <h3>Which subscription plan should I choose?</h3>
+            </div>
+
+            <span class="drop-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M6 9l6 6 6-6"></path>
+              </svg>
+            </span>
+          </button>
+
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Choose Starter if you only need basic tools. Choose Pro if you want serious growth, AI help, study support, and career tools. Choose Elite if you want full premium access, unlimited tools, priority AI, and human mentor access.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" style="--glow:#ffb088;">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <div class="question-left">
+              <div class="q-icon">📚</div>
+              <h3>Can VIJAYAASTRA help with DSA and study planning?</h3>
+            </div>
+
+            <span class="drop-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M6 9l6 6 6-6"></path>
+              </svg>
+            </span>
+          </button>
+
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Yes. Study Lab includes DSA Mastery, AI Chat, Activity History, Quiz Mode, Notes Generator, and Source Intelligence. These tools help you practice, revise, test yourself, and prepare smarter.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" style="--glow:#8fd3ff;">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <div class="question-left">
+              <div class="q-icon">📄</div>
+              <h3>Can it help me create resumes and LinkedIn posts?</h3>
+            </div>
+
+            <span class="drop-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M6 9l6 6 6-6"></path>
+              </svg>
+            </span>
+          </button>
+
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Yes. Career Builder includes AI Resume Studio, AI Deck Studio, LinkedIn Post Generator, Skill Gap Analyzer, Project Manager, Interview Master, and Tech Intelligence tools.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" style="--glow:#ffd27a;">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <div class="question-left">
+              <div class="q-icon">🏫</div>
+              <h3>What is Join Class?</h3>
+            </div>
+
+            <span class="drop-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M6 9l6 6 6-6"></path>
+              </svg>
+            </span>
+          </button>
+
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Join Class lets students enter a class code shared by their teacher. It helps students join the correct class space, collaborate, share resources, and stay organized.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" style="--glow:#b8a7ff;">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <div class="question-left">
+              <div class="q-icon">🔐</div>
+              <h3>Is my data safe?</h3>
+            </div>
+
+            <span class="drop-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M6 9l6 6 6-6"></path>
+              </svg>
+            </span>
+          </button>
+
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              The page design is ready for safe data handling. When you connect backend, authentication, database, and payment systems, you should use secure storage, HTTPS, proper validation, and never expose private keys in frontend code.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" style="--glow:#ffabd0;">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <div class="question-left">
+              <div class="q-icon">⚡</div>
+              <h3>How do I explore all features?</h3>
+            </div>
+
+            <span class="drop-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M6 9l6 6 6-6"></path>
+              </svg>
+            </span>
+          </button>
+
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Click the Explore page from the top navigation. There you can open Growth Matrix, Action Centre, Study Lab, Career Builder, and Collaboration Hub with all their inner features.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <div class="cta-card">
+        <div class="cta-inner">
+          <h2>Still confused?</h2>
+          <p>
+            Open the Explore page to see every feature visually, or visit Subscription to compare Starter, Pro, and Elite plans.
+          </p>
+
+          <div class="hero-actions">
+            <a href="explore.html" target="_top" class="btn primary">Explore Features →</a>
+            <a href="subscription.html" target="_top" class="btn secondary">View Plans →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <strong>VIJAYAASTRA</strong><br />
+      FAQs for the Productivity OS built for B.Tech students.
+      <br /><br />
+      © 2025 VIJAYAASTRA · All rights reserved
+    </footer>
+  </main>
+
+  <script>
+    const items = document.querySelectorAll(".faq-item");
+
+    function setFaqHeights() {
+      items.forEach((item) => {
+        const answer = item.querySelector(".faq-answer");
+        const inner = item.querySelector(".faq-answer-inner");
+
+        if (item.classList.contains("open")) {
+          answer.style.maxHeight = inner.scrollHeight + "px";
+        } else {
+          answer.style.maxHeight = "0px";
+        }
+      });
+    }
+
+    function toggleFaq(button) {
+      const item = button.closest(".faq-item");
+      const isOpen = item.classList.contains("open");
+
+      items.forEach((faq) => {
+        faq.classList.remove("open");
+      });
+
+      if (!isOpen) {
+        item.classList.add("open");
+      }
+
+      setFaqHeights();
+    }
+
+    window.addEventListener("resize", setFaqHeights);
+    setFaqHeights();
+  </script>
+</body>
+</html>
